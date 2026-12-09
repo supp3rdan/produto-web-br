@@ -43,6 +43,11 @@ bash scripts/check-projeto.sh   # portão antes de entregar/publicar
 - Erros ao usuário em pt-BR, curtos, dizendo como resolver.
 - Servidor também filtra por usuário/grupo (RLS é a 2ª barreira).
 
+## Modelo por tarefa
+- Dados, RLS, dinheiro, segurança, arquitetura, bug difícil → modelo mais capaz (`opus`).
+- Templates, checks, testes, prints, grep, formatação → subagente `haiku` em lote.
+- Mudança de fase longa → sugerir `/model` ao dono em 1 linha.
+
 ## Git
 - Commits e PRs em pt-BR, **só no nome do dono** ({{supp3rdan}}): sem Claude como autor/coautor, sem `Co-Authored-By` de IA, sem rodapé "Generated with Claude Code".
 - Trabalhar em branch; push direto na `main` (= deploy) só com autorização. PR só quando pedido.

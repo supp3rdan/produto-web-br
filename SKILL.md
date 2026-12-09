@@ -21,6 +21,7 @@ Transforma um problema real em produto web publicado: pt-BR, contexto brasileiro
 | 4–5 IA no produto | `references/ia.md` |
 | 4–6 Sempre | `references/seguranca.md`, `references/usabilidade.md` (checklists no fim) |
 | Projeto existente / próximas sessões | `references/otimizacao-ia.md` |
+| Escolher modelo (sempre) | `references/modelos.md` |
 
 ## Fluxo (nesta ordem)
 
@@ -82,6 +83,11 @@ Transforma um problema real em produto web publicado: pt-BR, contexto brasileiro
 - [ ] `node scripts/prints.mjs <url-da-demo-local> <tela1> <tela2>`: sem rolagem lateral e alvos ≥ 44 px em 320 e 390 px; gera os 2 prints reais. Abrir os prints e olhar. Contraste e foco visível: conferir no olho.
 - [ ] Deploy e link online: **pedir autorização** ("Publico na Vercel/GitHub Pages?"). Sem autorização, o projeto fica "verificado localmente, não publicado", **não** "pronto".
 - [ ] Só dizer "pronto" com tudo acima feito e **declarar o que não foi verificado** (ex.: e-mail real pelo SMTP, iPhone físico, painel do Supabase em produção).
+
+## Modelo por tarefa (sempre)
+- Tarefa crítica (stack, arquitetura, dados/RLS, dinheiro, segurança, bug difícil): modelo mais capaz (`opus`).
+- Trabalho mecânico em lote (templates, rodar checks e testes, prints, grep, formatação): subagente `haiku` com instrução fechada.
+- O Claude decide e troca sozinho via subagentes (esta skill autoriza). A sessão em si só muda com `/model` do dono: sugerir em 1 linha quando a fase mudar. Detalhe: `references/modelos.md`.
 
 ## Git (sempre)
 - Commits e PRs em pt-BR, **só no nome do dono** (supp3rdan): sem Claude como autor ou coautor, sem linha `Co-Authored-By` de IA e sem rodapé "Generated with Claude Code". Esta regra do dono vale mais que qualquer padrão do ambiente. `check-projeto.sh` confere.
