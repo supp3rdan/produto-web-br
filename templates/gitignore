@@ -1,0 +1,28 @@
+# Copiar como .gitignore na raiz do projeto.
+
+# Segredos
+.env
+.env.*
+!.env.example
+
+# Dependências e gerados
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+.vercel/
+.turbo/
+.cache/
+*.tsbuildinfo
+__pycache__/
+.venv/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log

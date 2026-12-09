@@ -1,0 +1,78 @@
+# .github/workflows/ci.yml — tipos, testes e build a cada push e pull request.
+# Serve para todos os arquétipos: cada passo só roda se o projeto tiver o que ele precisa.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: America/Manaus
+      # Valores falsos só para o build passar; os reais ficam na Vercel.
+      NEXT_PUBLIC_SUPABASE_URL: http://localhost:54321
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_ci
+      VITE_SUPABASE_URL: http://localhost:54321
+      VITE_SUPABASE_ANON_KEY: sb_publishable_ci
+      LLM_MOCK: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Node
+        if: hashFiles('package.json') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: ${{ hashFiles('package-lock.json') != '' && 'npm' || '' }}
+
+      - name: Instalar dependências
+        if: hashFiles('package.json') != ''
+        run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
+
+      - name: Tipos
+        if: hashFiles('tsconfig.json') != ''
+        run: |
+          if npm run | grep -q '^  typecheck'; then npm run typecheck; else npx tsc --noEmit; fi
+
+      - name: Lint
+        if: hashFiles('package.json') != ''
+        run: npm run lint --if-present
+
+      - name: Testes (Node)
+        if: hashFiles('package.json') != ''
+        run: npm test --if-present
+
+      - name: Python
+        if: hashFiles('requirements.txt') != ''
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Testes (Python)
+        if: hashFiles('requirements.txt') != ''
+        run: |
+          pip install -r requirements.txt
+          if ls test/test_*.py tests/test_*.py >/dev/null 2>&1; then
+            python -m unittest discover -s "$( [ -d test ] && echo test || echo tests )" -p 'test_*.py'
+          fi
+
+      - name: Build
+        if: hashFiles('package.json') != ''
+        run: npm run build --if-present
+
+      - name: Verificação do projeto (segredos, arquivos, links)
+        if: hashFiles('scripts/check-projeto.sh') != ''
+        run: bash scripts/check-projeto.sh --rapido
+
+  # Deploy do GitHub Pages: .github/workflows/pages.yml (workflow separado, só da main).
+  # Vercel: integração Git da própria Vercel (produção = main).

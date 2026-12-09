@@ -1,0 +1,22 @@
+[
+  {"query": "quero fazer um app pra minha família controlar as dívidas, cada um vê o que deve e quanto falta pagar, com login", "should_trigger": true},
+  {"query": "Cria um site pra minha loja de canecas personalizadas aqui em Itacoatiara, com catálogo, preços e botão de pedir pelo WhatsApp", "should_trigger": true},
+  {"query": "tenho uma ideia: um app de lista de compras que funcione sem internet no mercado. Me ajuda a tirar do papel?", "should_trigger": true},
+  {"query": "Preciso de um SaaS simples para barbeiros agendarem clientes e receberem por Pix, com painel do dono", "should_trigger": true},
+  {"query": "faz um consultor de IA que monta cardápio semanal pra diabético, com o prompt versionado e uma página HTML", "should_trigger": true},
+  {"query": "Prepara o repositório do Treino ABC pra publicar: README com prints, licença, CI e deploy no GitHub Pages", "should_trigger": true},
+  {"query": "quero um joguinho de navegador pro aniversário do meu sobrinho, que rode no celular com botões na tela", "should_trigger": true},
+  {"query": "Melhora o Studio Manager: ele precisa ficar bom no celular e ter documentação decente antes de eu mostrar pros clientes", "should_trigger": true},
+  {"query": "Os professores da escola perdem horas fazendo chamada em papel. Transforma isso num produto web que eu possa publicar.", "should_trigger": true},
+  {"query": "monta uma landing page pra divulgar meu curso de informática básica, hospedada no github pages", "should_trigger": true},
+  {"query": "o botão de salvar do Nosso-bolso está dando erro 500 quando o valor tem vírgula, corrige isso", "should_trigger": false},
+  {"query": "Escreve um post de LinkedIn contando que lancei o Proff, em tom animado", "should_trigger": false},
+  {"query": "Analisa esse repositório e me diz quais são os pontos fracos da arquitetura, sem mudar nada", "should_trigger": false},
+  {"query": "Qual a diferença entre RLS e checar permissão no servidor? Explica com um exemplo de SQL", "should_trigger": false},
+  {"query": "me explica como funciona o service worker de um PWA, quero entender o ciclo de vida", "should_trigger": false},
+  {"query": "gera um script python que lê um CSV de extrato bancário e soma os gastos por categoria", "should_trigger": false},
+  {"query": "Revisa esse prompt de sistema do meu consultor de nutrição e sugere melhorias no texto", "should_trigger": false},
+  {"query": "atualiza a versão do next no package.json do Nosso-bolso de 16.0 pra 16.1 e roda os testes", "should_trigger": false},
+  {"query": "faz uma planilha em Excel pra eu controlar o estoque de canecas", "should_trigger": false},
+  {"query": "Traduz o README do Proff pro inglês", "should_trigger": false}
+]
